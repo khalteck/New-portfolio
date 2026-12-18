@@ -1,4 +1,4 @@
-export type SocialPlatform = "GitHub" | "LinkedIn";
+export type SocialPlatform = "GitHub" | "LinkedIn" | "Twitter";
 
 export interface Profile {
   name: string;

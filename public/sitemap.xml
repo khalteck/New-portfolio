@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://khalidoyeneye.dev/</loc>
-    <lastmod>2026-08-11</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -13,10 +13,10 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://khalidoyeneye.dev/projects/tci-podcast</loc>
-    <lastmod>2026-08-06</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://khalidoyeneye.dev/projects/assah-mwema</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://khalidoyeneye.dev/projects/afrogrids</loc>
@@ -33,6 +33,12 @@
   <url>
     <loc>https://khalidoyeneye.dev/projects/mfbi</loc>
     <lastmod>2026-08-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://khalidoyeneye.dev/projects/mosun-cafe-bakery</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

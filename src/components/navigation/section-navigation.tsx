@@ -1,4 +1,4 @@
-import { FolderKanban, House, Mail, UserRound } from "lucide-react";
+import { BriefcaseBusiness, FolderKanban, House, Mail, UserRound } from "lucide-react";
 import type { MouseEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { cn } from "@/helpers/cn";
@@ -7,17 +7,17 @@ import { useActiveSection } from "@/hooks/use-active-section";
 const sectionNavigationItems = [
   { id: "top", label: "Home", Icon: House },
   { id: "about", label: "About", Icon: UserRound },
+  { id: "experience", label: "Experience", Icon: BriefcaseBusiness },
   { id: "work", label: "Work", Icon: FolderKanban },
   { id: "contact", label: "Contact", Icon: Mail }
 ] as const;
-const observedSectionIds = ["top", "about", "stack", "experience", "work", "contact"] as const;
+const observedSectionIds = ["top", "about", "experience", "work", "stack", "contact"] as const;
 
 export function SectionNavigation() {
   const location = useLocation();
   const navigate = useNavigate();
   const activeSection = useActiveSection(observedSectionIds, location.pathname);
-  const activeNavigationSection =
-    activeSection === "stack" || activeSection === "experience" ? "about" : activeSection;
+  const activeNavigationSection = activeSection === "stack" ? "work" : activeSection;
   const onHomePage = location.pathname === "/";
 
   const handleSectionClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {

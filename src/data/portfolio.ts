@@ -38,21 +38,8 @@ const relayPreview: ProjectImage = {
   sizes: "(max-width: 767px) 92vw, 560px"
 };
 
-const tciPreview: ProjectImage = {
-  src: "/images/projects/tci-podcast/tci-podcast.avif",
-  webpSrc: "/images/projects/tci-podcast/tci-podcast.webp",
-  width: 1860,
-  height: 1136,
-  alt: "Composite preview of The Chronicles of an Immigrant podcast website",
-  sizes: "(max-width: 767px) 92vw, (max-width: 1199px) 80vw, 1120px",
-  avifSrcSet:
-    "/images/projects/tci-podcast/tci-podcast-640.avif 640w, /images/projects/tci-podcast/tci-podcast-960.avif 960w, /images/projects/tci-podcast/tci-podcast-1440.avif 1440w, /images/projects/tci-podcast/tci-podcast.avif 1860w",
-  webpSrcSet:
-    "/images/projects/tci-podcast/tci-podcast-640.webp 640w, /images/projects/tci-podcast/tci-podcast-960.webp 960w, /images/projects/tci-podcast/tci-podcast-1440.webp 1440w, /images/projects/tci-podcast/tci-podcast.webp 1860w"
-};
-
 const projectImage = (
-  slug: "afrogrids" | "greencity-financial" | "mfbi",
+  slug: "afrogrids" | "greencity-financial" | "mfbi" | "assah-mwema" | "mosun-cafe-bakery",
   name: string,
   width: number,
   height: number,
@@ -88,7 +75,7 @@ const projectImage = (
 });
 
 const socialPreview = (
-  slug: "afrogrids" | "greencity-financial" | "mfbi",
+  slug: "afrogrids" | "greencity-financial" | "mfbi" | "assah-mwema" | "mosun-cafe-bakery",
   alt: string
 ): ProjectImage => ({
   src: `/images/projects/${slug}/social-preview.avif`,
@@ -99,10 +86,22 @@ const socialPreview = (
   sizes: "(max-width: 767px) 92vw, 560px"
 });
 
+const caseStudyPreview = (
+  slug: "assah-mwema" | "mosun-cafe-bakery",
+  alt: string
+): ProjectImage => ({
+  src: `/images/projects/${slug}/preview.avif`,
+  webpSrc: `/images/projects/${slug}/preview.webp`,
+  width: 1200,
+  height: 630,
+  alt,
+  sizes: "(max-width: 767px) 92vw, 560px"
+});
+
 export const portfolio: PortfolioContent = {
   profile: {
     name: "Khalid Oyeneye",
-    role: "Senior Frontend Engineer",
+    role: "Senior Software Engineer",
     location: "Lagos, Nigeria",
     email: "khalidoyeneye@gmail.com",
     summary:
@@ -112,7 +111,8 @@ export const portfolio: PortfolioContent = {
   },
   socialLinks: [
     { platform: "GitHub", href: "https://github.com/khalteck" },
-    { platform: "LinkedIn", href: "https://www.linkedin.com/in/khalid-oyeneye/" }
+    { platform: "LinkedIn", href: "https://www.linkedin.com/in/khalid-oyeneye/" },
+    { platform: "Twitter", href: "https://x.com/khalteck" }
   ],
   metrics: [
     {
@@ -388,45 +388,85 @@ export const portfolio: PortfolioContent = {
     {
       status: "published",
       number: "02",
-      slug: "tci-podcast",
-      title: "TCI Podcast",
-      role: "Frontend application · Admin CMS",
+      slug: "assah-mwema",
+      title: "The Misguided Hermit",
+      year: "2026",
+      role: "Fullstack engineering · Custom content studio",
       shortDescription:
-        "A podcast website and episode administration workflow for migration stories.",
+        "An illustrated author and artist website with a custom page-based CMS for stories, artwork, books, ASMR, press, and media.",
       overview:
-        "The Chronicles of an Immigrant publishes migration stories from around the world. I built the listener website and the administration interface for its episode catalogue.",
-      technologies: ["React", "Redux Toolkit", "Firebase", "Tailwind CSS"],
-      preview: tciPreview,
+        "The Misguided Hermit brings Assah Mwema's writing, visual art, books, ASMR, and press into one illustrated digital home. I built the six public page experiences and a custom content studio that lets the owner manage the material behind them without editing code.",
+      technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "Cloudflare"],
+      preview: caseStudyPreview(
+        "assah-mwema",
+        "The Misguided Hermit home page with watercolor sky, illustrated prophecy, and mask navigation"
+      ),
       gallery: [
-        {
-          ...tciPreview,
-          caption:
-            "A composite of the public listening experience and community page from the delivered product."
-        }
+        projectImage(
+          "assah-mwema",
+          "home",
+          1440,
+          900,
+          "Assah Mwema home page with watercolor sky, illustrated prophecy, and mask navigation",
+          [640, 960, 1440],
+          "The opening scene connects the author's worldbuilding with the site's illustrated navigation."
+        ),
+        projectImage(
+          "assah-mwema",
+          "artist",
+          1440,
+          900,
+          "Assah Mwema artist page with portrait beneath an illustrated arch",
+          [640, 960, 1440],
+          "The artist route presents the portfolio through custom artwork and a responsive gallery."
+        ),
+        projectImage(
+          "assah-mwema",
+          "books",
+          1440,
+          900,
+          "Assah Mwema books page showing three illustrated book covers",
+          [640, 960, 1440],
+          "The books route gives each publication a visual place in the author's world."
+        ),
+        projectImage(
+          "assah-mwema",
+          "asmr",
+          1440,
+          900,
+          "Assah Mwema ASMR page with channel banner, video information, and illustrated navigation",
+          [640, 960, 1440],
+          "The ASMR route brings the creator's video work into the same visual system."
+        )
       ],
       problem: [
-        "The podcast needed a public home for its stories and a practical episode publishing workflow.",
-        "The listener and administration experiences needed to share one clear visual system."
+        "A multi-disciplinary artist needed distinct spaces for writing, visual art, books, video, and press while retaining one recognizable visual identity.",
+        "The owner also needed to update copy, collections, images, media, and page settings without developer involvement."
       ],
       solution: [
-        "The client presents podcast details, producers, episode discovery, pagination, and playback options.",
-        "A Firebase-backed dashboard supports episode creation, editing, publishing, and removal."
+        "Built six responsive public routes around the supplied artwork, with interactive books, galleries, media shelves, events, and shared navigation.",
+        "Built a custom page-based CMS for text, images, books, artwork, videos, events, and shared site content.",
+        "Kept editorial updates separate from the fixed artwork and layout so the owner can publish changes without code edits."
       ],
       responsibilities: [
-        "Built the client-facing application and administrative dashboard.",
-        "Implemented catalogue pagination, episode presentation, playback paths, and content operations.",
-        "Built responsive React interfaces from the podcast visual identity."
+        "Implemented the illustrated Home, Author, Artist, Books, ASMR, and Press pages from supplied designs and artwork.",
+        "Designed and built the custom CMS for page copy, galleries, publications, events, video selections, and media.",
+        "Connected owner edits to the public pages and supported a safe return to the original content.",
+        "Integrated public forms and the ASMR video catalogue."
       ],
       challenges: [
-        "Balancing the brand palette with readable, repeatable content patterns.",
-        "Keeping public episode data and administration workflows aligned through Firebase."
+        "Translating artwork-heavy page designs into responsive, accessible interfaces without losing their character.",
+        "Allowing broad editorial control while preserving the supplied visual design.",
+        "Keeping animations, galleries, and media interactions usable on small screens and with reduced motion."
       ],
       outcomes: [
-        "Delivered the public listener experience and internal episode management workflow.",
-        "No quantitative outcome or currently reliable public URL is claimed."
+        "Delivered six public page experiences and a detailed custom admin panel for ongoing content management.",
+        "Enabled page-specific editing so the owner can maintain the site as their work grows.",
+        "Connected writing, artwork, books, ASMR, and press in one maintainable site."
       ],
+      liveUrl: "https://misguidedhermit.com/",
       sourceNote:
-        "Verified from the existing portfolio, current résumé, and retained product screenshot. Unreliable public links are omitted."
+        "Implementation and CMS scope verified from the Assah Mwema source, content-studio documentation, and December 2026 local production build. Images are captures of that build. The public domain was supplied by the project owner; Cloudflare blocked automated access during this review. No audience or business-impact metrics are claimed."
     },
     {
       status: "published",
@@ -717,14 +757,80 @@ export const portfolio: PortfolioContent = {
       sourceNote:
         "Technical scope verified from the clean local MFBI monorepo, Firebase configuration, security rules, deployment documentation, and the live service on 11 August 2026. Public screenshots were captured from mfbinstitute.org; the authenticated student dashboard was supplied by the project owner and uses demonstration identities. The private source repository is intentionally omitted, and no adoption or commercial-impact metrics are claimed."
     },
-    ...["06"].map((number) => ({
-      status: "incoming" as const,
-      number,
-      id: `incoming-${number}`,
-      title: `Project ${number} | In progress`,
-      shortDescription: "Reserved for a verified case study.",
-      previewLabel: "Case study in preparation"
-    }))
+    {
+      status: "published",
+      number: "06",
+      slug: "mosun-cafe-bakery",
+      title: "Mosun Café Bakery",
+      year: "2026",
+      role: "Fullstack engineering · Staff CMS · Production delivery",
+      shortDescription:
+        "A bakery and restaurant website with a searchable product catalogue, WhatsApp enquiries, and a custom staff CMS for products and media.",
+      overview:
+        "Mosun Café Bakery needed a public home for its family story, products, and restaurant in Ijebu-Ode. I built the customer-facing site and a protected staff area for managing the catalogue, imagery, video, and business details.",
+      technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "Firebase", "TanStack Query"],
+      preview: caseStudyPreview(
+        "mosun-cafe-bakery",
+        "Mosun Café Bakery home page with baker, fresh bread, and red headline"
+      ),
+      gallery: [
+        projectImage(
+          "mosun-cafe-bakery",
+          "home",
+          1440,
+          900,
+          "Mosun Café Bakery home page featuring a baker arranging bread",
+          [640, 960, 1440],
+          "The home page introduces the bakery through its people, products, and family heritage."
+        ),
+        projectImage(
+          "mosun-cafe-bakery",
+          "products",
+          1440,
+          900,
+          "Mosun Café Bakery products page with search, category filters, and product photography",
+          [640, 960, 1440],
+          "The catalogue supports discovery by search and category before a WhatsApp enquiry."
+        ),
+        projectImage(
+          "mosun-cafe-bakery",
+          "restaurant",
+          1440,
+          900,
+          "Mosun Café Bakery restaurant page with a photo of the Ijebu-Ode building",
+          [640, 960, 1440],
+          "The restaurant page connects the digital experience to the physical location."
+        )
+      ],
+      problem: [
+        "Customers needed a clear way to discover bread, cakes, pastries, and the restaurant while learning the story behind the business.",
+        "Staff needed to change products, prices, availability, images, video, and contact details without a developer or a full storefront checkout."
+      ],
+      solution: [
+        "Built four responsive public pages for the bakery, product catalogue, family story, and restaurant, with search and category filters for published products.",
+        "Connected product and general enquiries to prepared WhatsApp messages, leaving confirmation and payment in the staff conversation.",
+        "Built a custom staff CMS for products, availability, selected imagery, the homepage video, and public business details."
+      ],
+      responsibilities: [
+        "Implemented the branded public experience, product discovery, responsive navigation, and accessible interaction states.",
+        "Built custom admin workflows for products, imagery, homepage video, and contact settings.",
+        "Connected managed content to the public catalogue and the site's search-friendly pages.",
+        "Tested customer and staff workflows across devices and interaction states."
+      ],
+      challenges: [
+        "Keeping prices and availability accurate in public pages while making clear that WhatsApp opens an enquiry, not a completed order.",
+        "Keeping staff edits and public product information in sync.",
+        "Publishing editable content into crawlable pages without delaying the customer experience."
+      ],
+      outcomes: [
+        "Delivered the live bakery and restaurant website with four public pages and a searchable product catalogue.",
+        "Provided a custom staff CMS for products, availability, site media, video, and public contact details.",
+        "Made product enquiries actionable through WhatsApp while keeping order confirmation with the business."
+      ],
+      liveUrl: "https://mosuncafebakery.com/",
+      sourceNote:
+        "Public pages and images verified from mosuncafebakery.com on 18 December 2026. Staff workflows and implementation scope verified from the local Mosun source and handover documentation; the private admin was not accessed on the live site. No sales or conversion metrics are claimed."
+    }
   ]
 };
 

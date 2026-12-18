@@ -47,7 +47,7 @@ export function HeroSection() {
         >
           <span className="col-span-10 block overflow-clip max-md:col-span-full">
             <span className="block whitespace-nowrap max-md:whitespace-normal" data-hero-reveal>
-              Senior Frontend
+              Senior Software
             </span>
           </span>
           <span className="col-span-10 col-start-3 block overflow-clip max-md:col-span-full max-md:col-start-1">
@@ -64,7 +64,7 @@ export function HeroSection() {
       <div className="relative z-10 col-span-7 col-start-6 mt-[clamp(3rem,7vh,6rem)] border-t border-white/15 pt-6 max-lg:col-span-8 max-lg:col-start-5 max-md:col-span-full max-md:col-start-1 max-md:mt-10 max-md:pt-5">
         <div data-hero-reveal>
           <p className="mb-8 max-w-[43rem] text-[clamp(1.05rem,2vw,1.38rem)] text-muted max-md:mb-6">
-            I’m <strong className="text-copy">{portfolio.profile.name}</strong>.{" "}
+            I am <strong className="text-copy">{portfolio.profile.name}</strong>.{" "}
             {portfolio.profile.summary}
           </p>
           <div className="flex flex-wrap items-center gap-5 max-md:flex-col max-md:items-stretch max-md:gap-3">

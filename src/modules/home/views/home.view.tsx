@@ -11,9 +11,9 @@ export function HomeView() {
       <main id="main-content">
         <HeroSection />
         <AboutSection />
-        <TechnologyStackSection />
         <ExperienceSection />
         <SelectedProjectsSection />
+        <TechnologyStackSection />
       </main>
       <ContactFooter />
     </>

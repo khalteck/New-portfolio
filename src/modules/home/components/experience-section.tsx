@@ -44,9 +44,8 @@ export function ExperienceSection() {
       <Reveal>
         <SectionTitle
           titleId="experience-title"
-          eyebrow="03 · Experience"
+          eyebrow="02 · Experience"
           title="Experience across borders."
-          description="Roles and outcomes from my current résumé."
         />
       </Reveal>
       <div ref={list} className="relative pt-8">

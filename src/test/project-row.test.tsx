@@ -4,9 +4,17 @@ import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 import { portfolio } from "@/data/portfolio";
 import { ProjectRow } from "@/modules/projects/components/project-row";
+import type { IncomingProject } from "@/types/portfolio";
 
 const relayOps = portfolio.projects[0];
-const incoming = portfolio.projects[5];
+const incoming: IncomingProject = {
+  status: "incoming",
+  number: "07",
+  id: "incoming-07",
+  title: "Project 07 | In progress",
+  shortDescription: "Case study in preparation.",
+  previewLabel: "Case study in preparation"
+};
 
 describe("project row input equivalents", () => {
   it("opens and closes the published preview for keyboard focus", async () => {
@@ -56,16 +64,13 @@ describe("project row input equivalents", () => {
   });
 
   it("renders an incoming slot as information rather than an affordance", () => {
-    expect(incoming?.status).toBe("incoming");
-    if (!incoming || incoming.status !== "incoming") return;
-
     render(
       <MemoryRouter>
         <ProjectRow project={incoming} onPreview={vi.fn()} onPointerMove={vi.fn()} />
       </MemoryRouter>
     );
 
-    const slot = screen.getByRole("article", { name: /Project 06 \| In progress, incoming/i });
+    const slot = screen.getByRole("article", { name: /Project 07 \| In progress, incoming/i });
     expect(slot).toBeInTheDocument();
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
     expect(screen.queryByRole("button")).not.toBeInTheDocument();

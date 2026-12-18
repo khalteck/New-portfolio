@@ -8,12 +8,12 @@ export const PUBLISHED_PROJECT_PATHS = publishedProjects.map(
 );
 
 const homeMetadata: RouteMetadata = {
-  title: "Khalid Oyeneye | Senior Frontend Engineer",
+  title: "Khalid Oyeneye | Senior Software Engineer",
   description:
-    "Senior Frontend Engineer building production SaaS products across web and mobile, from frontend architecture and interfaces to APIs, data, testing, and delivery.",
+    "Senior Software Engineer building production SaaS products across web and mobile, from frontend architecture and interfaces to APIs, data, testing, and delivery.",
   canonicalPath: "/",
   image: "/images/og/khalid-oyeneye-portfolio.png",
-  imageAlt: "Khalid Oyeneye, Senior Frontend Engineer portfolio",
+  imageAlt: "Khalid Oyeneye, Senior Software Engineer portfolio",
   type: "website",
   robots: "index, follow, max-image-preview:large"
 };

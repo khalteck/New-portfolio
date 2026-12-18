@@ -17,10 +17,10 @@ vi.mock("@/components/cursor/custom-cursor", () => ({ CustomCursor: () => null }
 describe("application shell", () => {
   it("renders a deep-linked static route with shared navigation and route metadata", async () => {
     sessionStorage.setItem("khalid-portfolio-preloader-seen", "true");
-    const { container } = render(<App staticLocation="/projects/tci-podcast" />);
+    const { container } = render(<App staticLocation="/projects/assah-mwema" />);
 
     expect(
-      await screen.findByRole("heading", { level: 1, name: "TCI Podcast" })
+      await screen.findByRole("heading", { level: 1, name: "The Misguided Hermit" })
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Skip to main content" })).toHaveAttribute(
       "href",
@@ -37,7 +37,7 @@ describe("application shell", () => {
     }
     expect(screen.getAllByRole("main")).toHaveLength(1);
 
-    await waitFor(() => expect(document.title).toBe("TCI Podcast | Khalid Oyeneye"));
+    await waitFor(() => expect(document.title).toBe("The Misguided Hermit | Khalid Oyeneye"));
     expect(await axe(container)).toHaveNoViolations();
   });
 

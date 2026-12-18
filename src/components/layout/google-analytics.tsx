@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { X } from "lucide-react";
-import { getAnalyticsMeasurementId, OPEN_ANALYTICS_PREFERENCES_EVENT } from "@/helpers/analytics";
+import { getAnalyticsMeasurementId } from "@/helpers/analytics";
 import { getRouteMetadata } from "@/helpers/route-metadata";
 
 type AnalyticsConsent = "granted" | "denied";
@@ -66,12 +66,6 @@ export function GoogleAnalytics() {
   const lastPageView = useRef("");
 
   useEffect(() => setMounted(true), []);
-
-  useEffect(() => {
-    const openPreferences = () => setNoticeOpen(true);
-    window.addEventListener(OPEN_ANALYTICS_PREFERENCES_EVENT, openPreferences);
-    return () => window.removeEventListener(OPEN_ANALYTICS_PREFERENCES_EVENT, openPreferences);
-  }, []);
 
   useEffect(() => {
     if (!noticeOpen || consent === "granted") return;

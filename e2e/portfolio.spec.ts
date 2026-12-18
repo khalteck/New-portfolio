@@ -30,7 +30,10 @@ test.describe("portfolio routes", () => {
   test("@smoke presents the complete homepage narrative in order", async ({ page }) => {
     await page.goto("/");
 
-    await expect(page.getByRole("heading", { level: 1, name: /software engineer/i })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 1, name: /senior software engineer/i })
+    ).toBeVisible();
+    await expect(page.locator("#top")).toContainText("I am Khalid Oyeneye.");
     await expect(page.locator('[data-ui="availability"]')).toHaveCount(0);
     await expect(page.getByRole("button", { name: /currently listening/i })).toHaveCount(0);
     await expect(page.getByRole("link", { name: /start a conversation/i })).toHaveAttribute(
@@ -41,18 +44,29 @@ test.describe("portfolio routes", () => {
     const sectionOrder = await page
       .locator("#main-content > section, #contact")
       .evaluateAll((elements) => elements.map((element) => element.id || "hero"));
-    expect(sectionOrder).toEqual(["top", "about", "stack", "experience", "work", "contact"]);
+    expect(sectionOrder).toEqual(["top", "about", "experience", "work", "stack", "contact"]);
 
+    await expect(page.getByRole("link", { name: "Experience", exact: true })).toHaveAttribute(
+      "href",
+      "/#experience"
+    );
+    await expect(page.getByRole("link", { name: "Twitter" })).toHaveAttribute(
+      "href",
+      "https://x.com/khalteck"
+    );
+    await expect(page.getByRole("button", { name: "Analytics settings" })).toHaveCount(0);
     await expect(page.locator("#contact")).toContainText(/discuss the work/i);
   });
 
-  test("production omits development-only incoming project slots", async ({ page }) => {
+  test("shows Mosun as the sixth project without an incoming slot", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     await page.locator("#work").scrollIntoViewIfNeeded();
 
     await expect(page.locator('[data-ui="incoming-project"]')).toHaveCount(0);
-    await expect(page.locator("#work")).not.toContainText(/Project 06/i);
+    await expect(
+      page.getByRole("link", { name: "View Mosun Café Bakery case study" })
+    ).toBeVisible();
     await expect(
       page.getByRole("link", { name: "View Marriage & Family Bible Institute case study" })
     ).toBeVisible();
@@ -207,19 +221,22 @@ test.describe("portfolio routes", () => {
       "https://github.com/khalteck/RelayOps"
     );
 
-    await page.goto("/projects/tci-podcast");
+    await page.goto("/projects/assah-mwema");
     await expect(
-      page.getByRole("heading", { level: 1, name: /tci(?:pod| podcast)/i })
+      page.getByRole("heading", { level: 1, name: "The Misguided Hermit" })
     ).toBeVisible();
-    await expect(page.getByText(/redux toolkit/i).first()).toBeVisible();
-    await expect(page.getByText(/firebase/i).first()).toBeVisible();
+    await expect(page.getByText(/content studio/i).first()).toBeVisible();
+    await expect(page.getByText(/cloudflare/i).first()).toBeVisible();
     await expect(
       page.getByRole("main").locator('a[href="https://github.com/khalteck/RelayOps"]')
     ).toHaveCount(0);
     await expect(
       page.getByRole("main").locator('a[href="https://relayops-frontend.onrender.com/"]')
     ).toHaveCount(0);
-    await expect(page.locator('[data-ui="case-actions"]')).toHaveCount(0);
+    await expect(page.getByRole("link", { name: /live product/i })).toHaveAttribute(
+      "href",
+      "https://misguidedhermit.com/"
+    );
 
     await page.goto("/projects/afrogrids");
     await expect(page.getByRole("heading", { level: 1, name: "Afro-Grids" })).toBeVisible();
@@ -237,6 +254,15 @@ test.describe("portfolio routes", () => {
       "https://greencityfin.com"
     );
     await expect(page.getByRole("link", { name: /source code/i })).toHaveCount(0);
+
+    await page.goto("/projects/mosun-cafe-bakery");
+    await expect(page.getByRole("heading", { level: 1, name: "Mosun Café Bakery" })).toBeVisible();
+    await expect(page.getByText(/prepared WhatsApp messages/i)).toBeVisible();
+    await expect(page.getByRole("link", { name: /live product/i })).toHaveAttribute(
+      "href",
+      "https://mosuncafebakery.com/"
+    );
+    await expect(page.locator('[aria-label="Mosun Café Bakery gallery"]')).toBeVisible();
 
     await page.goto("/projects/mfbi");
     await expect(
@@ -263,7 +289,9 @@ test.describe("portfolio routes", () => {
 
     await page.goBack();
     await expect(page).toHaveURL(/\/$/);
-    await expect(page.getByRole("heading", { level: 1, name: /software engineer/i })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 1, name: /senior software engineer/i })
+    ).toBeVisible();
 
     await page.goForward();
     await expect(page).toHaveURL(/\/projects\/relayops$/);

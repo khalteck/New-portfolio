@@ -21,7 +21,7 @@ describe("homepage", () => {
     renderHome();
 
     expect(
-      screen.getByRole("heading", { level: 1, name: "Senior Frontend Engineer" })
+      screen.getByRole("heading", { level: 1, name: "Senior Software Engineer" })
     ).toBeInTheDocument();
     expect(document.querySelector('[data-ui="availability"]')).not.toBeInTheDocument();
     const conversationLink = screen.getByRole("link", { name: /Start a conversation/i });
@@ -31,12 +31,15 @@ describe("homepage", () => {
       "href",
       "/khalid-oyeneye-resume.pdf"
     );
+    expect(screen.getByText(/I build production SaaS products/)).toHaveTextContent(
+      /^I am Khalid Oyeneye\./
+    );
     expect(screen.queryByRole("button", { name: /currently listening/i })).not.toBeInTheDocument();
 
     const main = screen.getByRole("main");
     expect(
       Array.from(main.children).map((element) => element.id || element.tagName.toLowerCase())
-    ).toEqual(["top", "about", "stack", "experience", "work"]);
+    ).toEqual(["top", "about", "experience", "work", "stack"]);
     expect(screen.getByRole("heading", { name: "Experience across borders." })).toBeInTheDocument();
     expect(document.querySelector('[data-ui="experience-timeline"]')).toHaveAttribute(
       "aria-hidden",
@@ -44,6 +47,14 @@ describe("homepage", () => {
     );
     expect(document.querySelectorAll('[data-ui="experience-node"]')).toHaveLength(4);
     expect(screen.getByRole("contentinfo")).toHaveAttribute("id", "contact");
+    expect(screen.getByRole("link", { name: "Twitter" })).toHaveAttribute(
+      "href",
+      "https://x.com/khalteck"
+    );
+    expect(screen.queryByRole("button", { name: "Analytics settings" })).not.toBeInTheDocument();
+
+    const about = screen.getByRole("region", { name: "SaaS products, built end to end." });
+    expect(within(about).getAllByRole("article")).toHaveLength(4);
 
     const stack = screen.getByRole("region", { name: "Production tools and practices." });
     expect(
@@ -53,17 +64,16 @@ describe("homepage", () => {
     ).toBe(true);
   });
 
-  it("provides functional paths only for the five published projects", () => {
+  it("provides functional paths for all six published projects", () => {
     renderHome();
 
     expect(screen.getByRole("link", { name: "View RelayOps case study" })).toHaveAttribute(
       "href",
       "/projects/relayops"
     );
-    expect(screen.getByRole("link", { name: "View TCI Podcast case study" })).toHaveAttribute(
-      "href",
-      "/projects/tci-podcast"
-    );
+    expect(
+      screen.getByRole("link", { name: "View The Misguided Hermit case study" })
+    ).toHaveAttribute("href", "/projects/assah-mwema");
     expect(screen.getByRole("link", { name: "View Afro-Grids case study" })).toHaveAttribute(
       "href",
       "/projects/afrogrids"
@@ -74,15 +84,11 @@ describe("homepage", () => {
     expect(
       screen.getByRole("link", { name: "View Marriage & Family Bible Institute case study" })
     ).toHaveAttribute("href", "/projects/mfbi");
-
-    for (const number of ["06"]) {
-      const slot = screen.getByRole("article", {
-        name: `Project ${number} | In progress, incoming`
-      });
-      expect(within(slot).queryByRole("link")).not.toBeInTheDocument();
-      expect(within(slot).queryByRole("button")).not.toBeInTheDocument();
-      expect(slot).toHaveTextContent(`Incoming / ${number}`);
-    }
+    expect(screen.getByRole("link", { name: "View Mosun Café Bakery case study" })).toHaveAttribute(
+      "href",
+      "/projects/mosun-cafe-bakery"
+    );
+    expect(document.querySelectorAll('[data-ui="incoming-project"]')).toHaveLength(0);
   });
 
   it("keeps project images accessible without relying on hover previews", () => {
@@ -94,7 +100,7 @@ describe("homepage", () => {
       })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("img", { name: /The Chronicles of an Immigrant podcast website/i })
+      screen.getByRole("img", { name: /The Misguided Hermit home page/i })
     ).toBeInTheDocument();
     expect(screen.getByRole("img", { name: /Afro-Grids landing page/i })).toBeInTheDocument();
     expect(
@@ -103,6 +109,7 @@ describe("homepage", () => {
     expect(
       screen.getByRole("img", { name: /Marriage & Family Bible Institute dark landing page/i })
     ).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /Mosun Café Bakery home page/i })).toBeInTheDocument();
   });
 
   it("has no automated accessibility violations in its static content state", async () => {

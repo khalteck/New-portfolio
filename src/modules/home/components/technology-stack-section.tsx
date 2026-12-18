@@ -80,7 +80,7 @@ export function TechnologyStackSection() {
       <Reveal className="[&>header]:pb-[clamp(2rem,4vw,3.5rem)]">
         <SectionTitle
           titleId="stack-title"
-          eyebrow="02 · Stack"
+          eyebrow="04 · Stack"
           title="Production tools and practices."
           description="Technologies used across interfaces, data, services, and testing."
         />

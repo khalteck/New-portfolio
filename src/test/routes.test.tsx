@@ -25,7 +25,7 @@ describe("application routes", () => {
   it("renders the homepage at the canonical root", () => {
     renderRoute("/");
     expect(
-      screen.getByRole("heading", { level: 1, name: "Senior Frontend Engineer" })
+      screen.getByRole("heading", { level: 1, name: "Senior Software Engineer" })
     ).toBeInTheDocument();
   });
 
@@ -47,22 +47,24 @@ describe("application routes", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
-  it("renders TCI Podcast without invented year or public-project actions", async () => {
-    renderRoute("/projects/tci-podcast");
+  it("renders Assah's custom CMS case study and public site link", async () => {
+    renderRoute("/projects/assah-mwema");
 
-    await screen.findByRole("heading", { level: 1, name: "TCI Podcast" });
+    await screen.findByRole("heading", { level: 1, name: "The Misguided Hermit" });
     const main = screen.getByRole("main");
-    expect(within(main).queryByText("Year not published")).not.toBeInTheDocument();
-    expect(
-      within(main).queryByRole("link", { name: /Live product|Source code/ })
-    ).not.toBeInTheDocument();
-    expect(within(main).getByText(/episode creation, editing, publishing/i)).toBeInTheDocument();
+    expect(within(main).getByRole("link", { name: /Live product/ })).toHaveAttribute(
+      "href",
+      "https://misguidedhermit.com/"
+    );
+    expect(within(main).getByText(/I built the six public page experiences/i)).toBeInTheDocument();
+    expect(screen.getByLabelText("The Misguided Hermit gallery")).toBeInTheDocument();
   });
 
   it.each([
     ["/projects/afrogrids", "Afro-Grids", "https://afrogrids.com"],
     ["/projects/greencity-financial", "GreenCity Financial Limited", "https://greencityfin.com"],
-    ["/projects/mfbi", "Marriage & Family Bible Institute", "https://mfbinstitute.org/"]
+    ["/projects/mfbi", "Marriage & Family Bible Institute", "https://mfbinstitute.org/"],
+    ["/projects/mosun-cafe-bakery", "Mosun Café Bakery", "https://mosuncafebakery.com/"]
   ])("renders the published %s case study", async (pathname, title, liveUrl) => {
     renderRoute(pathname);
 
@@ -72,18 +74,20 @@ describe("application routes", () => {
     expect(screen.getByLabelText(`${title} gallery`)).toBeInTheDocument();
   });
 
-  it.each(["/projects/incoming-03", "/projects/not-a-project", "/unknown-route"])(
-    "renders the accessible branded 404 for %s",
-    async (pathname) => {
-      renderRoute(pathname);
+  it.each([
+    "/projects/tci-podcast",
+    "/projects/incoming-03",
+    "/projects/not-a-project",
+    "/unknown-route"
+  ])("renders the accessible branded 404 for %s", async (pathname) => {
+    renderRoute(pathname);
 
-      expect(await screen.findByText("404 · Page not found")).toBeInTheDocument();
-      expect(
-        screen.getByRole("heading", { level: 1, name: "This page is not available." })
-      ).toHaveAttribute("tabindex", "-1");
-      expect(screen.getByRole("link", { name: /Return home/ })).toHaveAttribute("href", "/");
-    }
-  );
+    expect(await screen.findByText("404 · Page not found")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 1, name: "This page is not available." })
+    ).toHaveAttribute("tabindex", "-1");
+    expect(screen.getByRole("link", { name: /Return home/ })).toHaveAttribute("href", "/");
+  });
 });
 
 describe("route error boundary", () => {
@@ -193,7 +197,7 @@ describe("route metadata and announcement components", () => {
         <RouteHead />
       </MemoryRouter>
     );
-    await waitFor(() => expect(document.title).toContain("Senior Frontend Engineer"));
+    await waitFor(() => expect(document.title).toContain("Senior Software Engineer"));
     const personData = JSON.parse(
       document.head.querySelector<HTMLScriptElement>("#portfolio-structured-data")?.text ?? "{}"
     ) as { "@graph"?: Array<Record<string, unknown>> };

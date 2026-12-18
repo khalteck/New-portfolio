@@ -52,13 +52,9 @@ export function SelectedProjectsSection() {
       <Reveal>
         <SectionTitle
           titleId="projects-title"
-          eyebrow="04 · Selected work"
+          eyebrow="03 · Selected work"
           title="Selected product work."
-          description={
-            import.meta.env.DEV
-              ? "Published case studies and projects in progress."
-              : "Published case studies across SaaS, education, media, art, and financial services."
-          }
+          description="Published case studies across software, culture, education, finance, and hospitality."
         />
       </Reveal>
       <div className="pt-[clamp(3rem,7vw,6rem)]">

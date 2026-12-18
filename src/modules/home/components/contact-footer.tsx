@@ -1,6 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
 import { portfolio } from "@/data/portfolio";
-import { isAnalyticsConfigured, openAnalyticsPreferences } from "@/helpers/analytics";
 import { externalLinkProps } from "@/helpers/external-link";
 import { eyebrowClass } from "@/styles/classes";
 
@@ -52,15 +51,6 @@ export function ContactFooter() {
           >
             Résumé
           </a>
-          {isAnalyticsConfigured() ? (
-            <button
-              className="cursor-pointer border-0 bg-transparent p-0 font-inherit font-extrabold text-inherit underline decoration-[0.08em] underline-offset-4"
-              type="button"
-              onClick={openAnalyticsPreferences}
-            >
-              Analytics settings
-            </button>
-          ) : null}
         </nav>
       </div>
       <div className="mt-8 flex justify-between gap-8 border-t border-line pt-8 text-[0.72rem] text-muted max-md:flex-col max-md:items-start [&_a]:font-extrabold">

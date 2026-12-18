@@ -18,13 +18,20 @@ describe("portfolio content", () => {
   it("keeps identity, availability, public channels, and verified metrics centralized", () => {
     expect(portfolio.profile).toMatchObject({
       name: "Khalid Oyeneye",
-      role: "Senior Frontend Engineer",
+      role: "Senior Software Engineer",
       location: "Lagos, Nigeria",
       availability: "Open to opportunities.",
       resumeUrl: "/khalid-oyeneye-resume.pdf"
     });
     expect(portfolio.profile.email).toMatch(/@/);
-    expect(portfolio.socialLinks.map(({ platform }) => platform)).toEqual(["GitHub", "LinkedIn"]);
+    expect(portfolio.socialLinks.map(({ platform }) => platform)).toEqual([
+      "GitHub",
+      "LinkedIn",
+      "Twitter"
+    ]);
+    expect(portfolio.socialLinks.find(({ platform }) => platform === "Twitter")?.href).toBe(
+      "https://x.com/khalteck"
+    );
     expect(portfolio.metrics.filter(({ visible }) => visible)).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ value: "6+", label: "Years of experience" }),
@@ -71,43 +78,25 @@ describe("portfolio content", () => {
     expect(otherClaims.join(" ")).not.toMatch(/50%|70%|95%|20%|100%/);
   });
 
-  it("publishes five case studies while keeping one placeholder inert", () => {
+  it("publishes six complete case studies with no incoming placeholder", () => {
     expect(publishedProjects.map(({ slug }) => slug)).toEqual([
       "relayops",
-      "tci-podcast",
+      "assah-mwema",
       "afrogrids",
       "greencity-financial",
-      "mfbi"
+      "mfbi",
+      "mosun-cafe-bakery"
     ]);
 
     const incoming = portfolio.projects.filter((project) => project.status === "incoming");
-    expect(incoming.map(({ number }) => number)).toEqual(["06"]);
-    expect(incoming.every(({ title }) => title.endsWith("| In progress"))).toBe(true);
-    expect(hasOnlySafeIncomingProjects()).toBe(true);
-
-    for (const project of incoming) {
-      expect(project).not.toHaveProperty("slug");
-      expect(project).not.toHaveProperty("liveUrl");
-      expect(project).not.toHaveProperty("sourceUrl");
-      expect(project).not.toHaveProperty("outcomes");
-    }
-  });
-
-  it("rejects an incoming slot if a publish-only field is introduced", () => {
-    const incoming = portfolio.projects.find((project) => project.status === "incoming");
-    expect(incoming).toBeDefined();
-    if (!incoming) return;
-
-    const mutableIncoming = incoming as unknown as Record<string, unknown>;
-    mutableIncoming.slug = "should-not-publish";
-    expect(hasOnlySafeIncomingProjects()).toBe(false);
-    delete mutableIncoming.slug;
+    expect(incoming).toEqual([]);
     expect(hasOnlySafeIncomingProjects()).toBe(true);
   });
 
   it("keeps published claims and links within the permitted evidence", () => {
     const relayOps = getPublishedProject("relayops");
-    const tciPodcast = getPublishedProject("tci-podcast");
+    const assah = getPublishedProject("assah-mwema");
+    const mosun = getPublishedProject("mosun-cafe-bakery");
 
     expect(relayOps).toMatchObject({
       year: "2026",
@@ -117,12 +106,17 @@ describe("portfolio content", () => {
     expect(relayOps?.outcomes.join(" ")).toMatch(/frontend and backend services/i);
     expect(relayOps?.outcomes.join(" ")).not.toMatch(/adoption|revenue|customers/i);
 
-    expect(tciPodcast?.technologies).toEqual(
-      expect.arrayContaining(["React", "Redux Toolkit", "Firebase"])
+    expect(assah).toMatchObject({
+      number: "02",
+      liveUrl: "https://misguidedhermit.com/",
+      year: "2026"
+    });
+    expect(assah?.technologies).toEqual(
+      expect.arrayContaining(["React", "TypeScript", "Cloudflare"])
     );
-    expect(tciPodcast).not.toHaveProperty("year");
-    expect(tciPodcast).not.toHaveProperty("liveUrl");
-    expect(tciPodcast).not.toHaveProperty("sourceUrl");
+    expect(assah?.solution.join(" ")).toMatch(/custom page-based CMS/i);
+    expect(assah?.gallery).toHaveLength(4);
+    expect(assah).not.toHaveProperty("sourceUrl");
     const afrogrids = getPublishedProject("afrogrids");
     const greenCity = getPublishedProject("greencity-financial");
     const mfbi = getPublishedProject("mfbi");
@@ -142,6 +136,18 @@ describe("portfolio content", () => {
     expect(mfbi?.outcomes.join(" ")).not.toMatch(/adoption|revenue|enrollment growth/i);
     expect(mfbi?.gallery[0]?.src).toBe("/images/projects/mfbi/student-dashboard-dark.avif");
     expect(mfbi).not.toHaveProperty("sourceUrl");
+    expect(mosun).toMatchObject({
+      number: "06",
+      liveUrl: "https://mosuncafebakery.com/",
+      year: "2026"
+    });
+    expect(mosun?.technologies).toEqual(
+      expect.arrayContaining(["React", "TypeScript", "Firebase"])
+    );
+    expect(mosun?.solution.join(" ")).toMatch(/WhatsApp/i);
+    expect(mosun?.gallery).toHaveLength(3);
+    expect(mosun).not.toHaveProperty("sourceUrl");
+    expect(getPublishedProject("tci-podcast")).toBeUndefined();
     expect(getPublishedProject("incoming-06")).toBeUndefined();
     expect(getPublishedProject(undefined)).toBeUndefined();
   });
@@ -154,15 +160,15 @@ describe("portfolio content", () => {
 
   it("provides cyclic previous and next navigation for real projects only", () => {
     expect(getAdjacentProjects("relayops")).toMatchObject({
-      previous: { slug: "mfbi" },
-      next: { slug: "tci-podcast" }
+      previous: { slug: "mosun-cafe-bakery" },
+      next: { slug: "assah-mwema" }
     });
-    expect(getAdjacentProjects("tci-podcast")).toMatchObject({
+    expect(getAdjacentProjects("assah-mwema")).toMatchObject({
       previous: { slug: "relayops" },
       next: { slug: "afrogrids" }
     });
     expect(getAdjacentProjects("afrogrids")).toMatchObject({
-      previous: { slug: "tci-podcast" },
+      previous: { slug: "assah-mwema" },
       next: { slug: "greencity-financial" }
     });
     expect(getAdjacentProjects("greencity-financial")).toMatchObject({
@@ -171,6 +177,10 @@ describe("portfolio content", () => {
     });
     expect(getAdjacentProjects("mfbi")).toMatchObject({
       previous: { slug: "greencity-financial" },
+      next: { slug: "mosun-cafe-bakery" }
+    });
+    expect(getAdjacentProjects("mosun-cafe-bakery")).toMatchObject({
+      previous: { slug: "mfbi" },
       next: { slug: "relayops" }
     });
     expect(getAdjacentProjects("not-published")).toBeUndefined();
@@ -181,13 +191,14 @@ describe("route metadata and shared helpers", () => {
   it("returns route-specific metadata only for published routes", () => {
     expect(PUBLISHED_PROJECT_PATHS).toEqual([
       "/projects/relayops",
-      "/projects/tci-podcast",
+      "/projects/assah-mwema",
       "/projects/afrogrids",
       "/projects/greencity-financial",
-      "/projects/mfbi"
+      "/projects/mfbi",
+      "/projects/mosun-cafe-bakery"
     ]);
     expect(getRouteMetadata("/")).toMatchObject({
-      title: "Khalid Oyeneye | Senior Frontend Engineer",
+      title: "Khalid Oyeneye | Senior Software Engineer",
       canonicalPath: "/",
       type: "website"
     });
@@ -197,10 +208,10 @@ describe("route metadata and shared helpers", () => {
       image: "/images/projects/relayops/social-preview.webp",
       type: "article"
     });
-    expect(getRouteMetadata("/projects/tci-podcast")).toMatchObject({
-      title: "TCI Podcast | Khalid Oyeneye",
-      canonicalPath: "/projects/tci-podcast",
-      image: "/images/projects/tci-podcast/tci-podcast.webp",
+    expect(getRouteMetadata("/projects/assah-mwema")).toMatchObject({
+      title: "The Misguided Hermit | Khalid Oyeneye",
+      canonicalPath: "/projects/assah-mwema",
+      image: "/images/projects/assah-mwema/preview.webp",
       type: "article"
     });
     expect(getRouteMetadata("/projects/afrogrids")).toMatchObject({
@@ -215,6 +226,12 @@ describe("route metadata and shared helpers", () => {
       title: "Marriage & Family Bible Institute | Khalid Oyeneye",
       image: "/images/projects/mfbi/social-preview.webp",
       canonicalPath: "/projects/mfbi",
+      type: "article"
+    });
+    expect(getRouteMetadata("/projects/mosun-cafe-bakery")).toMatchObject({
+      title: "Mosun Café Bakery | Khalid Oyeneye",
+      image: "/images/projects/mosun-cafe-bakery/preview.webp",
+      canonicalPath: "/projects/mosun-cafe-bakery",
       type: "article"
     });
     expect(getRouteMetadata("/projects/incoming-06")).toMatchObject({
